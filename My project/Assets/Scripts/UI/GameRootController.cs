@@ -3,9 +3,11 @@ using ArrowPuzzle.Core.Model;
 using ArrowPuzzle.Core.Simulation;
 using ArrowPuzzle.Core.Solver;
 using ArrowPuzzle.Presentation;
+using ArrowPuzzle.Services.Analytics;
 using ArrowPuzzle.Services.Audio;
 using ArrowPuzzle.Services.Haptics;
 using ArrowPuzzle.Services.Levels;
+using ArrowPuzzle.Services.Monetization;
 using ArrowPuzzle.Services.Persistence;
 using TMPro;
 using UnityEngine;
@@ -32,6 +34,8 @@ namespace ArrowPuzzle.UI
         private ILevelRepository _levelRepo;
         private IAudioService _audio;
         private IHapticsService _haptics;
+        private IMonetizationService _monetization;
+        private IAnalyticsService _analytics;
         private PlayerProgressData _progress;
         private VectorSpriteFactory _sprites;
         private ThemePalette _theme;
@@ -74,6 +78,8 @@ namespace ArrowPuzzle.UI
             _saveService = new JsonSaveService();
             _progress = _saveService.Load();
             _levelRepo = new JsonLevelRepository();
+            _monetization = new LocalMonetizationService(_progress, _saveService);
+            _analytics = new LocalPrivacyAnalyticsService(_progress);
 
             var audioSource = gameObject.AddComponent<AudioSource>();
             audioSource.playOnAwake = false;
@@ -328,8 +334,8 @@ namespace ArrowPuzzle.UI
             var grid = _levelGridContainer.gameObject.AddComponent<GridLayoutGroup>();
             grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
             grid.constraintCount = 5;
-            grid.cellSize = new Vector2(160f, 160f);
-            grid.spacing = new Vector2(22f, 22f);
+            grid.cellSize = new Vector2(142f, 142f);
+            grid.spacing = new Vector2(18f, 18f);
             grid.childAlignment = TextAnchor.UpperCenter;
         }
 
@@ -416,9 +422,16 @@ namespace ArrowPuzzle.UI
                 _saveService.Save(_progress);
             });
 
+            AddSettingsToggle(card.transform, "Analytics Opt-In", 0.14f, () => _progress.settings.analyticsOptIn, v =>
+            {
+                _progress.settings.analyticsOptIn = v;
+                _analytics.IsOptedIn = v;
+                _saveService.Save(_progress);
+            });
+
             var closeBtn = UiBuilder.CreatePillButton("CloseSettings", card.transform, _sprites.UiCard9Slice, _theme.PrimaryButton, _theme.PrimaryButtonText, "Done", 36f, CloseSettings, out _);
-            closeBtn.GetComponent<RectTransform>().anchorMin = new Vector2(0.22f, 0.06f);
-            closeBtn.GetComponent<RectTransform>().anchorMax = new Vector2(0.78f, 0.18f);
+            closeBtn.GetComponent<RectTransform>().anchorMin = new Vector2(0.22f, 0.03f);
+            closeBtn.GetComponent<RectTransform>().anchorMax = new Vector2(0.78f, 0.12f);
 
             _settingsModal.gameObject.SetActive(false);
         }
@@ -489,6 +502,7 @@ namespace ArrowPuzzle.UI
             _saveService.Save(_progress);
 
             _session = new GameSession(def);
+            _analytics.LogLevelStarted(def.id);
             ShowScreen(AppScreen.Gameplay);
             _boardView.BindSession(_session);
             UpdateGameplayHud();
@@ -542,12 +556,18 @@ namespace ArrowPuzzle.UI
             int par = _session.Definition.parMoves;
 
             _progress.RecordCompletion(id, moves, par);
+            bool isFirstTime = id >= _progress.highestUnlockedLevel;
+            if (isFirstTime && id % 10 == 0)
+            {
+                _progress.hintBalance++;
+            }
             if (id >= _progress.highestUnlockedLevel && id < _levelRepo.TotalLevels)
             {
                 _progress.highestUnlockedLevel = id + 1;
             }
             _progress.currentLevelId = Mathf.Min(id + 1, _levelRepo.TotalLevels);
             _saveService.Save(_progress);
+            _analytics.LogLevelCompleted(id, moves, par);
 
             int stars = moves <= par ? 3 : (moves <= par + 2 ? 2 : 1);
             _completeTitle.text = $"Level {id} Cleared!";
@@ -585,12 +605,25 @@ namespace ArrowPuzzle.UI
 
         private void OnHintClicked()
         {
-            if (_session == null || _progress.hintBalance <= 0) return;
+            if (_session == null) return;
+            if (_progress.hintBalance <= 0)
+            {
+                if (_monetization.IsRewardedAdReady)
+                {
+                    _monetization.ShowRewardedForHint(ok =>
+                    {
+                        if (ok) UpdateGameplayHud();
+                    });
+                }
+                return;
+            }
+
             if (HintProvider.TryGetNextHint(_session.CurrentState, out int arrowId))
             {
                 _audio.PlayUiClick();
                 _progress.hintBalance--;
                 _saveService.Save(_progress);
+                _analytics.LogHintUsed(_session.Definition.id);
                 _boardView.ShowHint(arrowId);
                 UpdateGameplayHud();
             }
