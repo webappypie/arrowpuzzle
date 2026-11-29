@@ -3,6 +3,7 @@
   "rootNamespace": "ArrowPuzzle.Core.Tests",
   "references": [
     "ArrowPuzzle.Core",
+    "ArrowPuzzle.Services",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"
   ],

@@ -1,0 +1,16 @@
+{
+  "name": "ArrowPuzzle.Services",
+  "rootNamespace": "ArrowPuzzle.Services",
+  "references": [
+    "ArrowPuzzle.Core"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

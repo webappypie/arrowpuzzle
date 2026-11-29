@@ -1,6 +1,6 @@
 using System.Collections;
 using System.IO;
-using ArrowPuzzle.Presentation;
+using ArrowPuzzle.UI;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -10,48 +10,73 @@ namespace ArrowPuzzle.PlayMode.Tests
     public class PrototypePlayModeTests
     {
         [UnityTest]
-        public IEnumerator PrototypeBoard_SpawnsAndRendersLevel1_WithoutErrors()
+        public IEnumerator VerticalSlice_NavigatesScreensAndRendersWithoutErrors()
         {
+            // Remove any pre-existing cameras or GameRoot from the test scene
+            foreach (var existingCam in Object.FindObjectsByType<Camera>(FindObjectsSortMode.None))
+            {
+                Object.DestroyImmediate(existingCam.gameObject);
+            }
+            foreach (var existingRoot in Object.FindObjectsByType<GameRootController>(FindObjectsSortMode.None))
+            {
+                Object.DestroyImmediate(existingRoot.gameObject);
+            }
+
+            var rt = new RenderTexture(1080, 1920, 24);
             var camGo = new GameObject("Main Camera");
             camGo.tag = "MainCamera";
             var cam = camGo.AddComponent<Camera>();
             cam.orthographic = true;
             cam.transform.position = new Vector3(0f, 0f, -10f);
-
-            var controllerGo = new GameObject("PrototypeBoardController");
-            var controller = controllerGo.AddComponent<PrototypeBoardController>();
-
-            yield return null;
-            yield return null;
-
-            var boardRoot = GameObject.Find("PrototypeBoard");
-            Assert.IsNotNull(boardRoot, "PrototypeBoard should be spawned by PrototypeBoardController.");
-            Assert.Greater(boardRoot.transform.childCount, 10, "Board should contain well, grid cells, and arrows.");
-
-            // Render camera to RenderTexture and save PNG for visual inspection
-            var rt = new RenderTexture(720, 1280, 24);
             cam.targetTexture = rt;
-            cam.Render();
-            RenderTexture.active = rt;
 
-            var tex = new Texture2D(720, 1280, TextureFormat.RGB24, false);
-            tex.ReadPixels(new Rect(0, 0, 720, 1280), 0, 0);
-            tex.Apply();
+            var rootGo = new GameObject("GameRoot");
+            var root = rootGo.AddComponent<GameRootController>();
 
-            cam.targetTexture = null;
-            RenderTexture.active = null;
-            Object.Destroy(rt);
+            yield return null;
+            yield return null;
 
             string outDir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "artifacts"));
             Directory.CreateDirectory(outDir);
-            string outPath = Path.Combine(outDir, "phase1_prototype.png");
-            File.WriteAllBytes(outPath, tex.EncodeToPNG());
-            Object.Destroy(tex);
 
-            Assert.IsTrue(File.Exists(outPath), $"Screenshot should exist at {outPath}");
+            // 1. Capture Home Screen
+            Assert.AreEqual(AppScreen.Home, root.CurrentScreen);
+            CaptureCamera(cam, rt, Path.Combine(outDir, "phase2_home.png"));
 
-            Object.Destroy(controllerGo);
+            // 2. Start Level 10 (6x6 with TurnCW + Lock + Key + multiple arrows)
+            root.StartLevel(10);
+            yield return null;
+            yield return null;
+            Assert.AreEqual(AppScreen.Gameplay, root.CurrentScreen);
+            Assert.IsNotNull(GameObject.Find("PuzzleBoard"));
+            CaptureCamera(cam, rt, Path.Combine(outDir, "phase2_gameplay.png"));
+
+            // 3. Navigate to Level Select
+            root.ShowScreen(AppScreen.LevelSelect);
+            yield return null;
+            yield return null;
+            Assert.AreEqual(AppScreen.LevelSelect, root.CurrentScreen);
+            CaptureCamera(cam, rt, Path.Combine(outDir, "phase2_levelselect.png"));
+
+            cam.targetTexture = null;
+            Object.Destroy(rt);
+            Object.Destroy(rootGo);
             Object.Destroy(camGo);
+        }
+
+        private static void CaptureCamera(Camera cam, RenderTexture rt, string path)
+        {
+            cam.Render();
+            RenderTexture.active = rt;
+
+            var tex = new Texture2D(1080, 1920, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, 1080, 1920), 0, 0);
+            tex.Apply();
+            RenderTexture.active = null;
+
+            File.WriteAllBytes(path, tex.EncodeToPNG());
+            Object.Destroy(tex);
+            Assert.IsTrue(File.Exists(path), $"Expected screenshot at {path}");
         }
     }
 }

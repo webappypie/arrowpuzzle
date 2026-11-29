@@ -3,6 +3,7 @@
   "rootNamespace": "ArrowPuzzle.Presentation",
   "references": [
     "ArrowPuzzle.Core",
+    "ArrowPuzzle.Services",
     "Unity.InputSystem"
   ],
   "includePlatforms": [],

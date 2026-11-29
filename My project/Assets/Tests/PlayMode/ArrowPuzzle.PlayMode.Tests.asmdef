@@ -3,7 +3,9 @@
   "rootNamespace": "ArrowPuzzle.PlayMode.Tests",
   "references": [
     "ArrowPuzzle.Core",
+    "ArrowPuzzle.Services",
     "ArrowPuzzle.Presentation",
+    "ArrowPuzzle.UI",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"
   ],
