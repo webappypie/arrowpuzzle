@@ -12,23 +12,10 @@ namespace ArrowPuzzle.PlayMode.Tests
         [UnityTest]
         public IEnumerator VerticalSlice_NavigatesScreensAndRendersWithoutErrors()
         {
-            // Remove any pre-existing cameras or GameRoot from the test scene
-            foreach (var existingCam in Object.FindObjectsByType<Camera>(FindObjectsSortMode.None))
-            {
-                Object.DestroyImmediate(existingCam.gameObject);
-            }
-            foreach (var existingRoot in Object.FindObjectsByType<GameRootController>(FindObjectsSortMode.None))
-            {
-                Object.DestroyImmediate(existingRoot.gameObject);
-            }
+            CleanScene();
 
             var rt = new RenderTexture(1080, 1920, 24);
-            var camGo = new GameObject("Main Camera");
-            camGo.tag = "MainCamera";
-            var cam = camGo.AddComponent<Camera>();
-            cam.orthographic = true;
-            cam.transform.position = new Vector3(0f, 0f, -10f);
-            cam.targetTexture = rt;
+            var cam = CreateTestCamera(rt);
 
             var rootGo = new GameObject("GameRoot");
             var root = rootGo.AddComponent<GameRootController>();
@@ -39,38 +26,79 @@ namespace ArrowPuzzle.PlayMode.Tests
             string outDir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "artifacts"));
             Directory.CreateDirectory(outDir);
 
-            // 1. Capture Home Screen
+            // 1. Home Screen
             Assert.AreEqual(AppScreen.Home, root.CurrentScreen);
-            CaptureCamera(cam, rt, Path.Combine(outDir, "phase2_home.png"));
+            CaptureCamera(cam, rt, 1080, 1920, Path.Combine(outDir, "phase2_home.png"));
 
-            // 2. Start Level 10 (6x6 with TurnCW + Lock + Key + multiple arrows)
+            // 2. Gameplay Screen (Level 10)
             root.StartLevel(10);
             yield return null;
             yield return null;
             Assert.AreEqual(AppScreen.Gameplay, root.CurrentScreen);
             Assert.IsNotNull(GameObject.Find("PuzzleBoard"));
-            CaptureCamera(cam, rt, Path.Combine(outDir, "phase2_gameplay.png"));
+            CaptureCamera(cam, rt, 1080, 1920, Path.Combine(outDir, "phase2_gameplay.png"));
 
-            // 3. Navigate to Level Select
+            // 3. Level Select Screen (40 levels per chapter)
             root.ShowScreen(AppScreen.LevelSelect);
             yield return null;
             yield return null;
             Assert.AreEqual(AppScreen.LevelSelect, root.CurrentScreen);
-            CaptureCamera(cam, rt, Path.Combine(outDir, "phase2_levelselect.png"));
+            CaptureCamera(cam, rt, 1080, 1920, Path.Combine(outDir, "phase2_levelselect.png"));
+
+            // 4. Multi-Aspect QA: Tall 9:20 phone (1080x2400) on Level 520 (Chapter 13 Grandmaster)
+            root.StartLevel(520);
+            var rtTall = new RenderTexture(1080, 2400, 24);
+            cam.targetTexture = rtTall;
+            yield return null;
+            yield return null;
+            CaptureCamera(cam, rtTall, 1080, 2400, Path.Combine(outDir, "phase5_tall_gameplay.png"));
+
+            // 5. Multi-Aspect QA: Tablet 3:4 (1536x2048) on Level 250
+            root.StartLevel(250);
+            var rtTab = new RenderTexture(1536, 2048, 24);
+            cam.targetTexture = rtTab;
+            yield return null;
+            yield return null;
+            CaptureCamera(cam, rtTab, 1536, 2048, Path.Combine(outDir, "phase5_tablet_gameplay.png"));
 
             cam.targetTexture = null;
             Object.Destroy(rt);
+            Object.Destroy(rtTall);
+            Object.Destroy(rtTab);
             Object.Destroy(rootGo);
-            Object.Destroy(camGo);
+            Object.Destroy(cam.gameObject);
         }
 
-        private static void CaptureCamera(Camera cam, RenderTexture rt, string path)
+        private static void CleanScene()
+        {
+            foreach (var existingCam in Object.FindObjectsByType<Camera>(FindObjectsSortMode.None))
+            {
+                Object.DestroyImmediate(existingCam.gameObject);
+            }
+            foreach (var existingRoot in Object.FindObjectsByType<GameRootController>(FindObjectsSortMode.None))
+            {
+                Object.DestroyImmediate(existingRoot.gameObject);
+            }
+        }
+
+        private static Camera CreateTestCamera(RenderTexture rt)
+        {
+            var camGo = new GameObject("Main Camera");
+            camGo.tag = "MainCamera";
+            var cam = camGo.AddComponent<Camera>();
+            cam.orthographic = true;
+            cam.transform.position = new Vector3(0f, 0f, -10f);
+            cam.targetTexture = rt;
+            return cam;
+        }
+
+        private static void CaptureCamera(Camera cam, RenderTexture rt, int w, int h, string path)
         {
             cam.Render();
             RenderTexture.active = rt;
 
-            var tex = new Texture2D(1080, 1920, TextureFormat.RGB24, false);
-            tex.ReadPixels(new Rect(0, 0, 1080, 1920), 0, 0);
+            var tex = new Texture2D(w, h, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, w, h), 0, 0);
             tex.Apply();
             RenderTexture.active = null;
 
