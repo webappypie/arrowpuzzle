@@ -61,6 +61,15 @@ namespace ArrowPuzzle.PlayMode.Tests
             yield return null;
             CaptureCamera(cam, rtTab, 1536, 2048, Path.Combine(outDir, "phase5_tablet_gameplay.png"));
 
+            // 6. Dark Theme QA: Obsidian Slate (1080x1920) on Level 520
+            root.ApplyTheme(true);
+            root.StartLevel(520);
+            cam.targetTexture = rt;
+            yield return null;
+            yield return null;
+            CaptureCamera(cam, rt, 1080, 1920, Path.Combine(outDir, "phase5_dark_gameplay.png"));
+            root.ApplyTheme(false);
+
             cam.targetTexture = null;
             Object.Destroy(rt);
             Object.Destroy(rtTall);

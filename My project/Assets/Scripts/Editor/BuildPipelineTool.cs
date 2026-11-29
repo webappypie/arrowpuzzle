@@ -30,6 +30,36 @@ namespace ArrowPuzzle.Editor
             AssetDatabase.SaveAssets();
         }
 
+        [MenuItem("ArrowPuzzle/Build Android Internal Debug APK")]
+        public static void BuildAndroidDebugApkFromCli()
+        {
+            ConfigureMobileSettings();
+
+            string outDir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "Builds", "Android"));
+            Directory.CreateDirectory(outDir);
+            string apkPath = Path.Combine(outDir, "ArrowEscape_InternalDebug.apk");
+
+            var options = new BuildPlayerOptions
+            {
+                scenes = new[] { "Assets/Scenes/SampleScene.unity" },
+                locationPathName = apkPath,
+                target = BuildTarget.Android,
+                options = BuildOptions.Development
+            };
+
+            BuildReport report = BuildPipeline.BuildPlayer(options);
+            BuildSummary summary = report.summary;
+
+            if (summary.result == BuildResult.Succeeded)
+            {
+                Debug.Log($"[BuildPipelineTool] Internal Debug APK SUCCEEDED: {apkPath} ({summary.totalSize / (1024f * 1024f):F2} MB, {summary.totalTime.TotalSeconds:F1}s)");
+            }
+            else
+            {
+                throw new BuildFailedException($"Internal Debug APK build failed: {summary.result} ({summary.totalErrors} errors)");
+            }
+        }
+
         [MenuItem("ArrowPuzzle/Build Android APK")]
         public static void BuildAndroidApkFromMenu()
         {

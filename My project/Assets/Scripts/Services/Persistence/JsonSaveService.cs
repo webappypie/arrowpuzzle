@@ -9,6 +9,7 @@ namespace ArrowPuzzle.Services.Persistence
     public sealed class GameSettingsData
     {
         public bool sfxEnabled = true;
+        public bool musicEnabled = true;
         public bool hapticsEnabled = true;
         public bool darkTheme = false;
         public bool colorblindMode = false;

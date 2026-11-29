@@ -56,6 +56,7 @@ namespace ArrowPuzzle.UI
         // Dynamic UI labels & buttons
         private TextMeshProUGUI _homeContinueLabel;
         private TextMeshProUGUI _homeHintLabel;
+        private TextMeshProUGUI _homeProgressLabel;
         private TextMeshProUGUI _hudLevelTitle;
         private TextMeshProUGUI _hudMovesText;
         private TextMeshProUGUI _hintBtnLabel;
@@ -66,8 +67,18 @@ namespace ArrowPuzzle.UI
         private RectTransform _levelGridContainer;
 
         private readonly List<Image> _themedCards = new List<Image>();
+        private readonly List<Image> _themedPrimaryButtons = new List<Image>();
+        private readonly List<Image> _themedWellButtons = new List<Image>();
         private readonly List<TextMeshProUGUI> _themedPrimaryTexts = new List<TextMeshProUGUI>();
         private readonly List<TextMeshProUGUI> _themedSecondaryTexts = new List<TextMeshProUGUI>();
+        private readonly List<TextMeshProUGUI> _themedPrimaryBtnTexts = new List<TextMeshProUGUI>();
+
+        private static readonly string[] ChapterNames =
+        {
+            "First Steps", "Quiet Lanes", "Crosswinds", "Cornerstone", "Ricochet",
+            "Keyholder", "Vault", "Clockwork", "Glasswork", "Fracture",
+            "Shifting Sands", "Wormhole", "Grandmaster"
+        };
 
         public AppScreen CurrentScreen => _currentScreen;
 
@@ -81,11 +92,14 @@ namespace ArrowPuzzle.UI
             _monetization = new LocalMonetizationService(_progress, _saveService);
             _analytics = new LocalPrivacyAnalyticsService(_progress);
 
-            var audioSource = gameObject.AddComponent<AudioSource>();
-            audioSource.playOnAwake = false;
-            _audio = new ProceduralAudioService(audioSource)
+            var sfxSource = gameObject.AddComponent<AudioSource>();
+            sfxSource.playOnAwake = false;
+            var bgmSource = gameObject.AddComponent<AudioSource>();
+            bgmSource.playOnAwake = false;
+            _audio = new ProceduralAudioService(sfxSource, bgmSource)
             {
-                IsEnabled = _progress.settings.sfxEnabled
+                IsEnabled = _progress.settings.sfxEnabled,
+                IsMusicEnabled = _progress.settings.musicEnabled
             };
             _haptics = new MobileHapticsService
             {
@@ -103,9 +117,14 @@ namespace ArrowPuzzle.UI
                 cam = camGo.AddComponent<Camera>();
                 cam.transform.position = new Vector3(0f, 0f, -10f);
             }
+            // Disable template Global Volume (ACES tonemapping/vignette) so 2D UI & Warm Alabaster stay true-to-token
+            var templateVol = GameObject.Find("Global Volume");
+            if (templateVol != null) templateVol.SetActive(false);
+
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.backgroundColor = _theme.Background;
             cam.orthographic = true;
+            cam.allowHDR = false;
 
             var boardGo = new GameObject("BoardView");
             boardGo.transform.SetParent(transform, false);
@@ -174,20 +193,56 @@ namespace ArrowPuzzle.UI
             _themedPrimaryTexts.Add(settingsTxt);
             SetTopRight((RectTransform)settingsBtn.transform, -48f, -48f, 220f, 88f);
 
+            // Center emblem (3 minimalist arrow tiles)
+            var emblemRoot = UiBuilder.CreatePanel("HomeEmblem", _homePanel);
+            emblemRoot.anchorMin = new Vector2(0.28f, 0.72f);
+            emblemRoot.anchorMax = new Vector2(0.72f, 0.83f);
+            for (int i = 0; i < 3; i++)
+            {
+                var tileImg = UiBuilder.CreateRoundedBox($"EmblemTile_{i}", emblemRoot, _sprites.UiCard9Slice, _theme.CardSurface);
+                _themedCards.Add(tileImg);
+                var tr = tileImg.rectTransform;
+                float xMin = i * 0.35f;
+                tr.anchorMin = new Vector2(xMin, 0.1f);
+                tr.anchorMax = new Vector2(xMin + 0.30f, 0.9f);
+                tr.offsetMin = Vector2.zero;
+                tr.offsetMax = Vector2.zero;
+
+                var arrowGo = new GameObject("EmblemArrow", typeof(RectTransform), typeof(Image));
+                arrowGo.transform.SetParent(tileImg.transform, false);
+                var aImg = arrowGo.GetComponent<Image>();
+                aImg.sprite = _sprites.ArrowChevron;
+                aImg.color = _theme.ArrowAccents[i % _theme.ArrowAccents.Length];
+                aImg.preserveAspect = true;
+                var aRt = aImg.rectTransform;
+                aRt.anchorMin = new Vector2(0.2f, 0.2f);
+                aRt.anchorMax = new Vector2(0.8f, 0.8f);
+                aRt.offsetMin = Vector2.zero;
+                aRt.offsetMax = Vector2.zero;
+                aRt.localRotation = Quaternion.Euler(0f, 0f, i == 0 ? 0f : (i == 1 ? -90f : 90f));
+            }
+
             // Center title
-            var title = UiBuilder.CreateText("Title", _homePanel, "ARROW\nESCAPE", 104f, FontStyles.Bold, _theme.PrimaryText);
+            var title = UiBuilder.CreateText("Title", _homePanel, "ARROW\nESCAPE", 96f, FontStyles.Bold, _theme.PrimaryText);
             _themedPrimaryTexts.Add(title);
-            title.rectTransform.anchorMin = new Vector2(0.1f, 0.54f);
-            title.rectTransform.anchorMax = new Vector2(0.9f, 0.78f);
+            title.rectTransform.anchorMin = new Vector2(0.1f, 0.50f);
+            title.rectTransform.anchorMax = new Vector2(0.9f, 0.70f);
             title.rectTransform.offsetMin = Vector2.zero;
             title.rectTransform.offsetMax = Vector2.zero;
 
-            var subtitle = UiBuilder.CreateText("Subtitle", _homePanel, "TACTILE SPATIAL PUZZLES", 30f, FontStyles.Normal, _theme.SecondaryText);
+            var subtitle = UiBuilder.CreateText("Subtitle", _homePanel, "TACTILE SPATIAL PUZZLES", 28f, FontStyles.Normal, _theme.SecondaryText);
             _themedSecondaryTexts.Add(subtitle);
-            subtitle.rectTransform.anchorMin = new Vector2(0.1f, 0.48f);
-            subtitle.rectTransform.anchorMax = new Vector2(0.9f, 0.54f);
+            subtitle.rectTransform.anchorMin = new Vector2(0.1f, 0.44f);
+            subtitle.rectTransform.anchorMax = new Vector2(0.9f, 0.50f);
             subtitle.rectTransform.offsetMin = Vector2.zero;
             subtitle.rectTransform.offsetMax = Vector2.zero;
+
+            _homeProgressLabel = UiBuilder.CreateText("ProgressLabel", _homePanel, $"Solved: {_progress.completedLevels.Count} / {_levelRepo.TotalLevels}", 26f, FontStyles.Bold, _theme.SecondaryText);
+            _themedSecondaryTexts.Add(_homeProgressLabel);
+            _homeProgressLabel.rectTransform.anchorMin = new Vector2(0.1f, 0.38f);
+            _homeProgressLabel.rectTransform.anchorMax = new Vector2(0.9f, 0.43f);
+            _homeProgressLabel.rectTransform.offsetMin = Vector2.zero;
+            _homeProgressLabel.rectTransform.offsetMax = Vector2.zero;
 
             // Primary Continue CTA
             var continueBtn = UiBuilder.CreatePillButton(
@@ -204,6 +259,8 @@ namespace ArrowPuzzle.UI
                     StartLevel(_progress.currentLevelId);
                 },
                 out _homeContinueLabel);
+            _themedPrimaryButtons.Add(continueBtn.GetComponent<Image>());
+            _themedPrimaryBtnTexts.Add(_homeContinueLabel);
             var contRt = (RectTransform)continueBtn.transform;
             contRt.anchorMin = new Vector2(0.12f, 0.28f);
             contRt.anchorMax = new Vector2(0.88f, 0.36f);
@@ -279,6 +336,8 @@ namespace ArrowPuzzle.UI
             SetBottomDockButton((RectTransform)restartBtn.transform, 0.36f, 0.64f);
 
             var hintBtn = UiBuilder.CreatePillButton("HintBtn", _gameplayPanel, _sprites.UiCard9Slice, _theme.PrimaryButton, _theme.PrimaryButtonText, "Hint (5)", 34f, OnHintClicked, out _hintBtnLabel);
+            _themedPrimaryButtons.Add(hintBtn.GetComponent<Image>());
+            _themedPrimaryBtnTexts.Add(_hintBtnLabel);
             SetBottomDockButton((RectTransform)hintBtn.transform, 0.66f, 0.94f);
         }
 
@@ -369,7 +428,9 @@ namespace ArrowPuzzle.UI
                 int nextId = _session.Definition.id + 1;
                 if (nextId > _levelRepo.TotalLevels) nextId = 1;
                 StartLevel(nextId);
-            }, out _);
+            }, out var nextTxt);
+            _themedPrimaryButtons.Add(nextBtn.GetComponent<Image>());
+            _themedPrimaryBtnTexts.Add(nextTxt);
             nextBtn.GetComponent<RectTransform>().anchorMin = new Vector2(0.12f, 0.14f);
             nextBtn.GetComponent<RectTransform>().anchorMax = new Vector2(0.88f, 0.36f);
 
@@ -394,44 +455,46 @@ namespace ArrowPuzzle.UI
             header.rectTransform.anchorMin = new Vector2(0.1f, 0.82f);
             header.rectTransform.anchorMax = new Vector2(0.9f, 0.94f);
 
-            AddSettingsToggle(card.transform, "Sound Effects", 0.68f, () => _progress.settings.sfxEnabled, v =>
+            AddSettingsToggle(card.transform, "Sound Effects", 0.70f, () => _progress.settings.sfxEnabled, v =>
             {
                 _progress.settings.sfxEnabled = v;
                 _audio.IsEnabled = v;
                 _saveService.Save(_progress);
             });
 
-            AddSettingsToggle(card.transform, "Haptic Feedback", 0.54f, () => _progress.settings.hapticsEnabled, v =>
+            AddSettingsToggle(card.transform, "Ambient Music", 0.58f, () => _progress.settings.musicEnabled, v =>
+            {
+                _progress.settings.musicEnabled = v;
+                _audio.IsMusicEnabled = v;
+                _saveService.Save(_progress);
+            });
+
+            AddSettingsToggle(card.transform, "Haptic Feedback", 0.46f, () => _progress.settings.hapticsEnabled, v =>
             {
                 _progress.settings.hapticsEnabled = v;
                 _haptics.IsEnabled = v;
                 _saveService.Save(_progress);
             });
 
-            AddSettingsToggle(card.transform, "Dark Theme", 0.40f, () => _progress.settings.darkTheme, v =>
+            AddSettingsToggle(card.transform, "Dark Theme", 0.34f, () => _progress.settings.darkTheme, v =>
             {
                 _progress.settings.darkTheme = v;
                 _saveService.Save(_progress);
                 ApplyTheme(v);
             });
 
-            AddSettingsToggle(card.transform, "Reduced Motion", 0.26f, () => _progress.settings.reducedMotion, v =>
+            AddSettingsToggle(card.transform, "Reduced Motion", 0.22f, () => _progress.settings.reducedMotion, v =>
             {
                 _progress.settings.reducedMotion = v;
                 _boardView.SetTheme(_theme, v);
                 _saveService.Save(_progress);
             });
 
-            AddSettingsToggle(card.transform, "Analytics Opt-In", 0.14f, () => _progress.settings.analyticsOptIn, v =>
-            {
-                _progress.settings.analyticsOptIn = v;
-                _analytics.IsOptedIn = v;
-                _saveService.Save(_progress);
-            });
-
-            var closeBtn = UiBuilder.CreatePillButton("CloseSettings", card.transform, _sprites.UiCard9Slice, _theme.PrimaryButton, _theme.PrimaryButtonText, "Done", 36f, CloseSettings, out _);
-            closeBtn.GetComponent<RectTransform>().anchorMin = new Vector2(0.22f, 0.03f);
-            closeBtn.GetComponent<RectTransform>().anchorMax = new Vector2(0.78f, 0.12f);
+            var closeBtn = UiBuilder.CreatePillButton("CloseSettings", card.transform, _sprites.UiCard9Slice, _theme.PrimaryButton, _theme.PrimaryButtonText, "Done", 36f, CloseSettings, out var closeTxt);
+            _themedPrimaryButtons.Add(closeBtn.GetComponent<Image>());
+            _themedPrimaryBtnTexts.Add(closeTxt);
+            closeBtn.GetComponent<RectTransform>().anchorMin = new Vector2(0.22f, 0.055f);
+            closeBtn.GetComponent<RectTransform>().anchorMax = new Vector2(0.78f, 0.148f);
 
             _settingsModal.gameObject.SetActive(false);
         }
@@ -462,10 +525,11 @@ namespace ArrowPuzzle.UI
                     _audio.PlayUiClick();
                 },
                 out labelComp);
+            _themedWellButtons.Add(btn.GetComponent<Image>());
             _themedPrimaryTexts.Add(labelComp);
             var rt = (RectTransform)btn.transform;
             rt.anchorMin = new Vector2(0.10f, yMin);
-            rt.anchorMax = new Vector2(0.90f, yMin + 0.10f);
+            rt.anchorMax = new Vector2(0.90f, yMin + 0.095f);
             rt.offsetMin = Vector2.zero;
             rt.offsetMax = Vector2.zero;
         }
@@ -486,6 +550,10 @@ namespace ArrowPuzzle.UI
             {
                 _homeContinueLabel.text = $"Continue — Level {_progress.currentLevelId}";
                 _homeHintLabel.text = $"Hints: {_progress.hintBalance}";
+                if (_homeProgressLabel != null)
+                {
+                    _homeProgressLabel.text = $"Solved: {_progress.completedLevels.Count} / {_levelRepo.TotalLevels}";
+                }
             }
             else if (screen == AppScreen.LevelSelect)
             {
@@ -517,7 +585,8 @@ namespace ArrowPuzzle.UI
 
             int startId = (_levelSelectChapter - 1) * 40 + 1;
             int endId = Mathf.Min(_levelRepo.TotalLevels, startId + 39);
-            _chapterHeader.text = $"Chapter {_levelSelectChapter} ({startId}–{endId})";
+            string chapName = _levelSelectChapter - 1 < ChapterNames.Length ? ChapterNames[_levelSelectChapter - 1] : $"Chapter {_levelSelectChapter}";
+            _chapterHeader.text = $"Ch.{_levelSelectChapter} • {chapName}";
 
             for (int id = startId; id <= endId; id++)
             {
@@ -570,8 +639,12 @@ namespace ArrowPuzzle.UI
             _analytics.LogLevelCompleted(id, moves, par);
 
             int stars = moves <= par ? 3 : (moves <= par + 2 ? 2 : 1);
+            string starStr = stars == 3 ? "3 / 3 Stars" : (stars == 2 ? "2 / 3 Stars" : "1 / 3 Stars");
+            bool bonusHint = isFirstTime && id % 10 == 0;
             _completeTitle.text = $"Level {id} Cleared!";
-            _completeSub.text = $"{moves} Moves  •  {stars} / 3 Stars";
+            _completeSub.text = bonusHint
+                ? $"{moves} Moves  •  {starStr}  •  +1 Hint!"
+                : $"{moves} Moves  •  {starStr}";
             _completeSheet.gameObject.SetActive(true);
         }
 
@@ -643,13 +716,17 @@ namespace ArrowPuzzle.UI
             _boardView.IsInputEnabled = _currentScreen == AppScreen.Gameplay && !_completeSheet.gameObject.activeSelf;
         }
 
-        private void ApplyTheme(bool dark)
+        public void ApplyTheme(bool dark)
         {
             _theme = dark ? ThemePalette.CreateDark() : ThemePalette.CreateLight();
+            if (Camera.main != null) Camera.main.backgroundColor = _theme.Background;
             _boardView.SetTheme(_theme, _progress.settings.reducedMotion);
             foreach (var img in _themedCards) if (img != null) img.color = _theme.CardSurface;
+            foreach (var img in _themedWellButtons) if (img != null) img.color = _theme.GridWell;
+            foreach (var img in _themedPrimaryButtons) if (img != null) img.color = _theme.PrimaryButton;
             foreach (var txt in _themedPrimaryTexts) if (txt != null) txt.color = _theme.PrimaryText;
             foreach (var txt in _themedSecondaryTexts) if (txt != null) txt.color = _theme.SecondaryText;
+            foreach (var txt in _themedPrimaryBtnTexts) if (txt != null) txt.color = _theme.PrimaryButtonText;
         }
 
         private static void StretchFill(RectTransform rt)

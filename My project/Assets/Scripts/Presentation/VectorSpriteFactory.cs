@@ -15,6 +15,7 @@ namespace ArrowPuzzle.Presentation
         public Sprite HintRing { get; }
         public Sprite TurnGlyph { get; }
         public Sprite PortalGlyph { get; }
+        public Sprite BridgeGlyph { get; }
         public Sprite LockBadge { get; }
         public Sprite KeyBadge { get; }
         public Sprite UiCard9Slice { get; }
@@ -28,6 +29,7 @@ namespace ArrowPuzzle.Presentation
             HintRing = CreateRoundedRing(256, 58f, 10f);
             TurnGlyph = CreateTurnArc(192);
             PortalGlyph = CreatePortalRings(192);
+            BridgeGlyph = CreateBridgeCrackGlyph(192);
             LockBadge = CreateLockIcon(96);
             KeyBadge = CreateKeyIcon(96);
             UiCard9Slice = CreateRoundedSquare(128, 28f, 28f, true);
@@ -263,6 +265,34 @@ namespace ArrowPuzzle.Presentation
             return Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), size);
         }
 
+        private static Sprite CreateBridgeCrackGlyph(int size)
+        {
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false)
+            {
+                filterMode = FilterMode.Bilinear,
+                wrapMode = TextureWrapMode.Clamp
+            };
+
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    Vector2 p = new Vector2((x / (float)(size - 1)) * 2f - 1f, (y / (float)(size - 1)) * 2f - 1f);
+                    // Crisp 3-plank bridge / fracture motif
+                    float d1 = DistToSegment(p, new Vector2(-0.52f, 0.34f), new Vector2(0.52f, 0.34f)) - 0.08f;
+                    float d2 = DistToSegment(p, new Vector2(-0.52f, 0.0f), new Vector2(-0.08f, 0.04f)) - 0.08f;
+                    float d3 = DistToSegment(p, new Vector2(0.08f, -0.04f), new Vector2(0.52f, 0.0f)) - 0.08f;
+                    float d4 = DistToSegment(p, new Vector2(-0.52f, -0.34f), new Vector2(0.52f, -0.34f)) - 0.08f;
+                    float d = Mathf.Min(Mathf.Min(d1, d2), Mathf.Min(d3, d4));
+                    float alpha = Mathf.Clamp01(0.5f - d * (size * 0.5f));
+                    tex.SetPixel(x, y, new Color(1f, 1f, 1f, alpha));
+                }
+            }
+
+            tex.Apply();
+            return Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), size);
+        }
+
         private static Sprite CreateCircle(int size)
         {
             var tex = new Texture2D(size, size, TextureFormat.RGBA32, false)
@@ -301,6 +331,7 @@ namespace ArrowPuzzle.Presentation
             DestroySprite(HintRing);
             DestroySprite(TurnGlyph);
             DestroySprite(PortalGlyph);
+            DestroySprite(BridgeGlyph);
             DestroySprite(LockBadge);
             DestroySprite(KeyBadge);
             DestroySprite(UiCard9Slice);

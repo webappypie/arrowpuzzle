@@ -301,7 +301,7 @@ namespace ArrowPuzzle.Presentation
                     break;
                 case MechanicType.FragileBridge:
                     baseSr.color = _theme.BridgeTile;
-                    var bridgeIcon = CreateChildIcon(cellGo.transform, "BridgeRing", _sprites.HintRing, new Color(0.15f, 0.55f, 0.65f, 0.55f), 0.78f, 1);
+                    var bridgeIcon = CreateChildIcon(cellGo.transform, "BridgeGlyph", _sprites.BridgeGlyph, new Color(0.15f, 0.55f, 0.65f, 0.78f), 0.58f, 1);
                     _tileIcons[tile.Coord] = bridgeIcon;
                     break;
                 case MechanicType.TurnCW:
@@ -317,7 +317,10 @@ namespace ArrowPuzzle.Presentation
                     break;
                 case MechanicType.Portal:
                     baseSr.color = _theme.PortalTile;
-                    var portalIcon = CreateChildIcon(cellGo.transform, "Portal", _sprites.PortalGlyph, new Color(0.45f, 0.35f, 0.80f, 0.9f), 0.64f, 1);
+                    Color portalTint = tile.PortalPairId == "B"
+                        ? new Color(0.16f, 0.60f, 0.65f, 0.92f)
+                        : new Color(0.45f, 0.35f, 0.80f, 0.92f);
+                    var portalIcon = CreateChildIcon(cellGo.transform, "Portal", _sprites.PortalGlyph, portalTint, 0.64f, 1);
                     _tileIcons[tile.Coord] = portalIcon;
                     break;
             }
