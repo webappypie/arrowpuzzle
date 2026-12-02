@@ -34,3 +34,6 @@ Thumbs.db
 *.apk
 *.aab
 *.unitypackage
+
+# Unity Test Runner temporary scenes
+/[Aa]ssets/InitTestScene*.unity*
