@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="14" result="Passed" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-30 09:27:27Z" end-time="2026-11-30 09:27:32Z" duration="4.9351159">
+  <test-suite type="TestSuite" id="1000" name="ArrowPuzzle" fullname="ArrowPuzzle" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-11-30 09:27:27Z" end-time="2026-11-30 09:27:32Z" duration="4.935116" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1022" name="ArrowPuzzle.Core.Tests.dll" fullname="D:/UnityProjects/ArrowPuzzle/Library/ScriptAssemblies/ArrowPuzzle.Core.Tests.dll" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-11-30 09:27:27Z" end-time="2026-11-30 09:27:32Z" duration="4.898135" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="26864" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1023" name="ArrowPuzzle" fullname="ArrowPuzzle" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-11-30 09:27:27Z" end-time="2026-11-30 09:27:32Z" duration="4.897003" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1024" name="Core" fullname="ArrowPuzzle.Core" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-11-30 09:27:27Z" end-time="2026-11-30 09:27:32Z" duration="4.895948" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1025" name="Tests" fullname="ArrowPuzzle.Core.Tests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-11-30 09:27:27Z" end-time="2026-11-30 09:27:32Z" duration="4.894327" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1001" name="All520LevelsValidationTests" fullname="ArrowPuzzle.Core.Tests.All520LevelsValidationTests" classname="ArrowPuzzle.Core.Tests.All520LevelsValidationTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-30 09:27:27Z" end-time="2026-11-30 09:27:29Z" duration="2.240728" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1003" name="ProceduralGenerator_ProducesValidMultiPathLevelsAcrossSilhouettes" fullname="ArrowPuzzle.Core.Tests.All520LevelsValidationTests.ProceduralGenerator_ProducesValidMultiPathLevelsAcrossSilhouettes" methodname="ProceduralGenerator_ProducesValidMultiPathLevelsAcrossSilhouettes" classname="ArrowPuzzle.Core.Tests.All520LevelsValidationTests" runstate="Runnable" seed="395605782" result="Passed" start-time="2026-11-30 09:27:27Z" end-time="2026-11-30 09:27:27Z" duration="0.099902" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1002" name="Representative10Levels_AreAllValidSolvableAndUnique" fullname="ArrowPuzzle.Core.Tests.All520LevelsValidationTests.Representative10Levels_AreAllValidSolvableAndUnique" methodname="Representative10Levels_AreAllValidSolvableAndUnique" classname="ArrowPuzzle.Core.Tests.All520LevelsValidationTests" runstate="Runnable" seed="321576958" result="Passed" start-time="2026-11-30 09:27:27Z" end-time="2026-11-30 09:27:29Z" duration="2.118626" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1004" name="EconomyAndAnalyticsTests" fullname="ArrowPuzzle.Core.Tests.EconomyAndAnalyticsTests" classname="ArrowPuzzle.Core.Tests.EconomyAndAnalyticsTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-30 09:27:29Z" end-time="2026-11-30 09:27:29Z" duration="0.026479" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1005" name="AnalyticsService_RespectsOptInFlag" fullname="ArrowPuzzle.Core.Tests.EconomyAndAnalyticsTests.AnalyticsService_RespectsOptInFlag" methodname="AnalyticsService_RespectsOptInFlag" classname="ArrowPuzzle.Core.Tests.EconomyAndAnalyticsTests" runstate="Runnable" seed="11771895" result="Passed" start-time="2026-11-30 09:27:29Z" end-time="2026-11-30 09:27:29Z" duration="0.003098" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1006" name="MonetizationService_RestorePurchases_ReflectsSavedState" fullname="ArrowPuzzle.Core.Tests.EconomyAndAnalyticsTests.MonetizationService_RestorePurchases_ReflectsSavedState" methodname="MonetizationService_RestorePurchases_ReflectsSavedState" classname="ArrowPuzzle.Core.Tests.EconomyAndAnalyticsTests" runstate="Runnable" seed="223245801" result="Passed" start-time="2026-11-30 09:27:29Z" end-time="2026-11-30 09:27:29Z" duration="0.019341" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1007" name="GameSessionTests" fullname="ArrowPuzzle.Core.Tests.GameSessionTests" classname="ArrowPuzzle.Core.Tests.GameSessionTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-30 09:27:29Z" end-time="2026-11-30 09:27:29Z" duration="0.006225" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1008" name="UndoAndRestart_RestoreFullMultiPathBoardState" fullname="ArrowPuzzle.Core.Tests.GameSessionTests.UndoAndRestart_RestoreFullMultiPathBoardState" methodname="UndoAndRestart_RestoreFullMultiPathBoardState" classname="ArrowPuzzle.Core.Tests.GameSessionTests" runstate="Runnable" seed="1908863772" result="Passed" start-time="2026-11-30 09:27:29Z" end-time="2026-11-30 09:27:29Z" duration="0.004692" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1009" name="PathTracerTests" fullname="ArrowPuzzle.Core.Tests.PathTracerTests" classname="ArrowPuzzle.Core.Tests.PathTracerTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-30 09:27:29Z" end-time="2026-11-30 09:27:29Z" duration="0.009624" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1011" name="EvaluateMove_BlockedByOtherArrowBody_ReturnsBlockedAtBodyCell" fullname="ArrowPuzzle.Core.Tests.PathTracerTests.EvaluateMove_BlockedByOtherArrowBody_ReturnsBlockedAtBodyCell" methodname="EvaluateMove_BlockedByOtherArrowBody_ReturnsBlockedAtBodyCell" classname="ArrowPuzzle.Core.Tests.PathTracerTests" runstate="Runnable" seed="2108329632" result="Passed" start-time="2026-11-30 09:27:29Z" end-time="2026-11-30 09:27:29Z" duration="0.005795" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1010" name="EvaluateMove_ClearExitRays_ReturnsValid" fullname="ArrowPuzzle.Core.Tests.PathTracerTests.EvaluateMove_ClearExitRays_ReturnsValid" methodname="EvaluateMove_ClearExitRays_ReturnsValid" classname="ArrowPuzzle.Core.Tests.PathTracerTests" runstate="Runnable" seed="2017938301" result="Passed" start-time="2026-11-30 09:27:29Z" end-time="2026-11-30 09:27:29Z" duration="0.000939" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1012" name="EvaluateMove_SelfBlockingUShape_ReturnsBlocked" fullname="ArrowPuzzle.Core.Tests.PathTracerTests.EvaluateMove_SelfBlockingUShape_ReturnsBlocked" methodname="EvaluateMove_SelfBlockingUShape_ReturnsBlocked" classname="ArrowPuzzle.Core.Tests.PathTracerTests" runstate="Runnable" seed="361005947" result="Passed" start-time="2026-11-30 09:27:29Z" end-time="2026-11-30 09:27:29Z" duration="0.000710" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1013" name="PatternHasherTests" fullname="ArrowPuzzle.Core.Tests.PatternHasherTests" classname="ArrowPuzzle.Core.Tests.PatternHasherTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-30 09:27:29Z" end-time="2026-11-30 09:27:29Z" duration="0.007725" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1015" name="ComputeCanonicalHash_DifferentShapes_ProduceDifferentHashes" fullname="ArrowPuzzle.Core.Tests.PatternHasherTests.ComputeCanonicalHash_DifferentShapes_ProduceDifferentHashes" methodname="ComputeCanonicalHash_DifferentShapes_ProduceDifferentHashes" classname="ArrowPuzzle.Core.Tests.PatternHasherTests" runstate="Runnable" seed="506200431" result="Passed" start-time="2026-11-30 09:27:29Z" end-time="2026-11-30 09:27:29Z" duration="0.004515" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1014" name="ComputeCanonicalHash_Rotation90CW_ProducesIdenticalHash" fullname="ArrowPuzzle.Core.Tests.PatternHasherTests.ComputeCanonicalHash_Rotation90CW_ProducesIdenticalHash" methodname="ComputeCanonicalHash_Rotation90CW_ProducesIdenticalHash" classname="ArrowPuzzle.Core.Tests.PatternHasherTests" runstate="Runnable" seed="2013041833" result="Passed" start-time="2026-11-30 09:27:29Z" end-time="2026-11-30 09:27:29Z" duration="0.001726" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1016" name="PuzzleSolverTests" fullname="ArrowPuzzle.Core.Tests.PuzzleSolverTests" classname="ArrowPuzzle.Core.Tests.PuzzleSolverTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-30 09:27:29Z" end-time="2026-11-30 09:27:29Z" duration="0.011162" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1018" name="Solve_MutualDeadlock_ReturnsUnsolvable" fullname="ArrowPuzzle.Core.Tests.PuzzleSolverTests.Solve_MutualDeadlock_ReturnsUnsolvable" methodname="Solve_MutualDeadlock_ReturnsUnsolvable" classname="ArrowPuzzle.Core.Tests.PuzzleSolverTests" runstate="Runnable" seed="53107181" result="Passed" start-time="2026-11-30 09:27:29Z" end-time="2026-11-30 09:27:29Z" duration="0.002808" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1017" name="Solve_ThreePathDependencyChain_FindsExactOrder" fullname="ArrowPuzzle.Core.Tests.PuzzleSolverTests.Solve_ThreePathDependencyChain_FindsExactOrder" methodname="Solve_ThreePathDependencyChain_FindsExactOrder" classname="ArrowPuzzle.Core.Tests.PuzzleSolverTests" runstate="Runnable" seed="1962604570" result="Passed" start-time="2026-11-30 09:27:29Z" end-time="2026-11-30 09:27:29Z" duration="0.004606" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1019" name="VerticalSliceAndServicesTests" fullname="ArrowPuzzle.Core.Tests.VerticalSliceAndServicesTests" classname="ArrowPuzzle.Core.Tests.VerticalSliceAndServicesTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-30 09:27:29Z" end-time="2026-11-30 09:27:32Z" duration="2.587226" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1021" name="JsonSaveService_SaveLoadAndBackupRecovery_WorksOffline" fullname="ArrowPuzzle.Core.Tests.VerticalSliceAndServicesTests.JsonSaveService_SaveLoadAndBackupRecovery_WorksOffline" methodname="JsonSaveService_SaveLoadAndBackupRecovery_WorksOffline" classname="ArrowPuzzle.Core.Tests.VerticalSliceAndServicesTests" runstate="Runnable" seed="1266552206" result="Passed" start-time="2026-11-30 09:27:29Z" end-time="2026-11-30 09:27:29Z" duration="0.076775" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1020" name="VerticalSliceLevels_AllLevelsAreValidSolvableAndUnique" fullname="ArrowPuzzle.Core.Tests.VerticalSliceAndServicesTests.VerticalSliceLevels_AllLevelsAreValidSolvableAndUnique" methodname="VerticalSliceLevels_AllLevelsAreValidSolvableAndUnique" classname="ArrowPuzzle.Core.Tests.VerticalSliceAndServicesTests" runstate="Runnable" seed="695642198" result="Passed" start-time="2026-11-30 09:27:29Z" end-time="2026-11-30 09:27:32Z" duration="2.508564" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/azadt/AppData/LocalLow/ArrowEscapeStudio/ArrowPuzzle\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

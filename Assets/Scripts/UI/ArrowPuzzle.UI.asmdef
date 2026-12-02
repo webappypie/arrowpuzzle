@@ -1,0 +1,23 @@
+{
+  "name": "ArrowPuzzle.UI",
+  "rootNamespace": "ArrowPuzzle.UI",
+  "references": [
+    "ArrowPuzzle.Core",
+    "ArrowPuzzle.Services",
+    "ArrowPuzzle.Presentation",
+    "Unity.TextMeshPro",
+    "UnityEngine.UI",
+    "Unity.InputSystem",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "Unity.RenderPipelines.Core.Runtime"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
