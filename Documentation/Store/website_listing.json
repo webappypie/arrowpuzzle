@@ -1,0 +1,83 @@
+{
+  "title": "Arrow Freeway: Arrow Puzzle",
+  "slug": "arrow-freeway",
+  "type": "game",
+  "category": "Casual Games",
+  "platforms": [
+    "android"
+  ],
+  "short_description": "A relaxing arrow puzzle game for Android. Tap arrows in the right order, clear the maze and work through 500 offline levels.",
+  "description": "Arrow Freeway is an arrow puzzle game about clearing a crowded road. Tap an arrow and it slides out in the direction it points. If another arrow blocks the way, it stops and you lose a heart. Find the right order and the whole maze clears.\n\nThe first levels have only a few arrows. Later ones grow into mazes with more than a hundred, in shapes such as hearts, butterflies, trees and hourglasses. Locks and keys arrive along the way, so you have to free the right arrow first. Every level can be solved with logic.\n\nThere is no time limit. You can press and hold an arrow to preview its path, zoom in on large boards and use a hint when you are stuck. A daily puzzle adds something new each day.\n\nThe game plays offline and needs no account. Your progress stays on your device.",
+  "highlights": [
+    "500 arrow maze levels",
+    "Plays offline, no account",
+    "Daily puzzle with bonus hints",
+    "12 themes with free dark mode"
+  ],
+  "benefits": [
+    "Unwind with a puzzle that has no time limit.",
+    "Exercise your logic by planning a few moves ahead.",
+    "Play anywhere, even without an internet connection.",
+    "Keep going with new hearts, badges and themes every 50 levels."
+  ],
+  "features": [
+    [
+      "Tap to clear arrow mazes",
+      "Send each arrow off the board along its own path until the maze is empty."
+    ],
+    [
+      "500 levels in 18 shapes",
+      "Move from quick warm-ups to large expert boards shaped like hearts, trees, bells and more."
+    ],
+    [
+      "Locks and keys",
+      "Free the arrow with the matching key before a locked arrow can move."
+    ],
+    [
+      "Path preview and hints",
+      "Press and hold to see where an arrow will go, or use a hint to find the next move."
+    ],
+    [
+      "Daily puzzle",
+      "Solve a fresh board each day and earn two extra hints."
+    ],
+    [
+      "Themes and dark mode",
+      "Start with a light and a dark theme, then unlock ten more as you progress."
+    ]
+  ],
+  "faqs": [
+    [
+      "How do you play Arrow Freeway?",
+      "Tap an arrow that has a clear path to the edge and it slides off the board. A blocked arrow costs a heart, so check the path first. Clear every arrow to finish the level."
+    ],
+    [
+      "Is Arrow Freeway free?",
+      "Yes. The game is free to play. The current version has no ads and no in-app purchases."
+    ],
+    [
+      "Can I play Arrow Freeway offline?",
+      "Yes. All 500 levels and the daily puzzle work without an internet connection."
+    ],
+    [
+      "How many levels are there?",
+      "There are 500 levels, plus a daily puzzle. The boards get larger and harder as you progress."
+    ],
+    [
+      "How do I get more hints?",
+      "You earn a hint for every three new levels you clear and two more for finishing the daily puzzle."
+    ],
+    [
+      "What data does the game use?",
+      "Your progress and settings are saved on your device. The game engine may send technical diagnostics, such as crash reports, when you are online. The privacy policy has the details."
+    ]
+  ],
+  "support_email": "support@webappypie.com",
+  "privacy_url": "https://webappypie.com/apps-products/arrow-freeway/privacy-policy",
+  "terms_url": "https://webappypie.com/apps-products/arrow-freeway/terms-conditions",
+  "version": "1.0.0",
+  "price": "free",
+  "icon_alt": "Arrow Freeway icon with a white road arrow on a blue background",
+  "seo_title": "Arrow Freeway: Offline Arrow Puzzle Game for Android",
+  "seo_description": "Tap arrows in the right order to clear the maze. Arrow Freeway is a relaxing offline arrow puzzle game with 500 levels, a daily puzzle and dark mode."
+}

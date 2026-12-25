@@ -1,6 +1,6 @@
 # Asset Licenses & Attribution Register
 
-All external assets integrated into **Unwind (ArrowPuzzle)** are verified commercial-use compatible under open licenses. Original license texts are stored in this directory.
+All external assets integrated into **Arrow Freeway (ArrowPuzzle)** are verified commercial-use compatible under open licenses. Original license texts are stored in this directory.
 
 | Asset | Source | Author / Designer | License | Local Path |
 |---|---|---|---|---|

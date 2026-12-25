@@ -29,7 +29,7 @@ namespace ArrowPuzzle.UI
     {
         public const int BaseHearts = 3;
         private const int LevelsPerPage = 25;
-        private const string Wordmark = "unwind";
+        private const string Wordmark = "arrow freeway";
 
         // Services
         private ISaveService _save;
@@ -272,9 +272,9 @@ namespace ArrowPuzzle.UI
             var emblemAccent = _kit.Icon("EmblemGlow", _homeEmblem, _sprites.SoftDot, Role.Accent, 60, 0.0f);
             emblemAccent.rectTransform.anchoredPosition = new Vector2(44, 76);
 
-            var word = _kit.Text("Wordmark", root, Wordmark, 168, Weight.Light, Role.Text, TextAlignmentOptions.Center, 2f);
+            var word = _kit.Text("Wordmark", root, Wordmark, 132, Weight.Light, Role.Text, TextAlignmentOptions.Center, 2f);
             UiKit.Place(word.rectTransform, 0.5f, 0.5f, 0, 360, 900, 200);
-            var tag = _kit.Text("Tagline", root, "ARROW  PUZZLES", 30, Weight.Medium, Role.TextMuted, TextAlignmentOptions.Center, 22f);
+            var tag = _kit.Text("Tagline", root, "ARROW  PUZZLE", 30, Weight.Medium, Role.TextMuted, TextAlignmentOptions.Center, 22f);
             UiKit.Place(tag.rectTransform, 0.5f, 0.5f, 0, 250, 900, 50);
 
             var lvlCaption = _kit.Text("LevelCaption", root, "LEVEL", 28, Weight.Medium, Role.TextMuted, TextAlignmentOptions.Center, 18f);
@@ -325,7 +325,7 @@ namespace ArrowPuzzle.UI
             int chapter = (id - 1) / PlayerProgressData.MilestoneInterval + 1;
             _homeLevelMeta.text = def != null ? $"{def.silhouette}  ·  {TierOf(def)}  ·  Chapter {chapter}" : $"Chapter {chapter}";
             int stars = _progress.GetTotalStars();
-            _homeStars.text = $"{_progress.completedLevels.Count} of {_levels.TotalLevels} unwound  ·  {stars} stars  ·  {_progress.MaxHearts} hearts";
+            _homeStars.text = $"{_progress.completedLevels.Count} of {_levels.TotalLevels} cleared  ·  {stars} stars  ·  {_progress.MaxHearts} hearts";
 
             int next = NextMilestone();
             if (next <= 0)
@@ -571,7 +571,7 @@ namespace ArrowPuzzle.UI
             int chapterNo = (pageStart - 1) / PlayerProgressData.MilestoneInterval + 1;
             _levelsChapterLabel.text = $"CHAPTER {chapterNo}  ·  {pageStart}–{Mathf.Min(_levels.TotalLevels, pageStart + LevelsPerPage - 1)}";
             _levelsPage.text = $"{_levelsChapter} / {ChapterCount}";
-            _levelsSummary.text = $"{_progress.completedLevels.Count} unwound  ·  {_progress.GetTotalStars()} stars";
+            _levelsSummary.text = $"{_progress.completedLevels.Count} cleared  ·  {_progress.GetTotalStars()} stars";
 
             const int cols = 5;
             const float cell = 164f, gap = 26f;
@@ -922,7 +922,7 @@ namespace ArrowPuzzle.UI
         private void BuildCompleteSheet()
         {
             var s = NewSheet("Complete", 980, out _completeSheet, null);
-            _completeTitle = _kit.Text("Title", s, "Unwound", 96, Weight.Light, Role.Text);
+            _completeTitle = _kit.Text("Title", s, "Road clear", 96, Weight.Light, Role.Text);
             UiKit.Place(_completeTitle.rectTransform, 0.5f, 1, 0, -96, 900, 120);
             _completeSub = _kit.Text("Sub", s, "", 32, Weight.Regular, Role.TextMuted);
             UiKit.Place(_completeSub.rectTransform, 0.5f, 1, 0, -214, 900, 48);
@@ -964,7 +964,7 @@ namespace ArrowPuzzle.UI
             var s = NewSheet("Fail", 860, out _failSheet, null);
             var title = _kit.Text("Title", s, "Tangled", 96, Weight.Light, Role.Text);
             UiKit.Place(title.rectTransform, 0.5f, 1, 0, -96, 900, 120);
-            var sub = _kit.Text("Sub", s, "Out of hearts — every board can be unwound.", 32, Weight.Regular, Role.TextMuted);
+            var sub = _kit.Text("Sub", s, "Out of hearts — every board can be cleared.", 32, Weight.Regular, Role.TextMuted);
             UiKit.Place(sub.rectTransform, 0.5f, 1, 0, -214, 960, 48);
 
             var retry = _kit.PrimaryButton("Retry", s, "Try again", _sprites.Restart, () =>
@@ -1429,7 +1429,7 @@ namespace ArrowPuzzle.UI
             if (_resolved || _session == null) return;
             if (_progress.hintBalance <= 0)
             {
-                Toast("Earn a hint every 3 levels you unwind");
+                Toast("Earn a hint every 3 levels you clear");
                 return;
             }
             if (_board.ShowHint())
@@ -1490,7 +1490,7 @@ namespace ArrowPuzzle.UI
 
             // Populate the sheet.
             float secs = Time.unscaledTime - _levelStartTime;
-            _completeTitle.text = _mistakes == 0 ? "Flawless" : "Unwound";
+            _completeTitle.text = _mistakes == 0 ? "Flawless" : "Road clear";
             _completeSub.text = _isDaily ? "Daily puzzle complete  ·  +2 hints" : $"Level {_def.id}  ·  {_def.silhouette}";
             _completeStats.text = $"{_def.paths.Count} arrows  ·  {FormatTime(secs)}{(newBest ? " (best)" : "")}  ·  {(_mistakes == 0 ? "no mistakes" : _mistakes == 1 ? "1 mistake" : _mistakes + " mistakes")}";
 
@@ -1532,7 +1532,7 @@ namespace ArrowPuzzle.UI
         private static readonly string[] BadgeNames =
         {
             "Untangler", "Pathfinder", "Knot Breaker", "Line Reader", "Weaver",
-            "Cartographer", "Labyrinth Mind", "Grandmaster", "Virtuoso", "Unwound"
+            "Cartographer", "Labyrinth Mind", "Grandmaster", "Virtuoso", "Freeway Legend"
         };
 
         private static string BadgeName(int milestoneLevel)
@@ -1581,7 +1581,7 @@ namespace ArrowPuzzle.UI
             UiKit.Place(sub.rectTransform, 0.5f, 1, 0, -138, 960, 44);
 
             // Personal records
-            string[] labels = { "Unwound", "Flawless", "Stars", "Hearts" };
+            string[] labels = { "Cleared", "Flawless", "Stars", "Hearts" };
             _journeyStats = new TextMeshProUGUI[labels.Length];
             for (int i = 0; i < labels.Length; i++)
             {

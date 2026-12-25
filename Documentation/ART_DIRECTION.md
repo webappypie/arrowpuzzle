@@ -1,6 +1,6 @@
-# Unwind — Art Direction & Design System
+# Arrow Freeway — Art Direction & Design System
 
-> Working title **Unwind · arrow puzzles**. The puzzle is the hero. Premium means execution, not ornament.
+> **Arrow Freeway · arrow puzzle**. The puzzle is the hero. Premium means execution, not ornament.
 
 ## Principles
 1. **Ink on paper.** Each arrow is one continuous pen stroke: round tail, true circular-arc corners,
